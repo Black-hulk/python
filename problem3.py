@@ -1,5 +1,5 @@
 #List Comprehension prbobems
-#List Comprehension with if-else
+#Problem 3: Convert Names to Uppercase
 
 names=["rahim", " rakib", "nick", "rizvi","sumon"]
 result=[name.upper() for name in names]
