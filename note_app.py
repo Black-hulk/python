@@ -1,82 +1,91 @@
 
-import os
-
 FILE_NAME = "notes.txt"
 
 
 def add_note():
-    note = input("Enter your note: ")
+    note = input("Enter your note: ").strip()
+
+    if not note:
+        print("Note cannot be empty!")
+        return
 
     with open(FILE_NAME, "a", encoding="utf-8") as file:
         file.write(note + "\n")
 
-    print("Note saved successfully!")
+    print("Note added successfully!")
 
 
 def view_notes():
-    if not os.path.exists(FILE_NAME):
-        print("No notes found.")
-        return
+    try:
+        with open(FILE_NAME, "r", encoding="utf-8") as file:
+            notes = file.readlines()
 
-    with open(FILE_NAME, "r", encoding="utf-8") as file:
-        notes = file.readlines()
+        if not notes:
+            print("No notes found!")
+            return
 
-    if not notes:
-        print("Your notes list is empty.")
-        return
+        print("\n----- All Notes -----")
 
-    print("\n===== YOUR NOTES =====")
+        for index, note in enumerate(notes, start=1):
+            print(f"{index}. {note.strip()}")
 
-    for index, note in enumerate(notes, start=1):
-        print(f"{index}. {note.strip()}")
+    except FileNotFoundError:
+        print("No notes file found!")
 
 
 def search_note():
-    keyword = input("Enter keyword to search: ").lower()
+    keyword = input("Enter keyword: ").strip().lower()
 
-    if not os.path.exists(FILE_NAME):
-        print("No notes found.")
+    if not keyword:
+        print("Keyword cannot be empty!")
         return
 
-    with open(FILE_NAME, "r", encoding="utf-8") as file:
-        notes = file.readlines()
+    try:
+        with open(FILE_NAME, "r", encoding="utf-8") as file:
+            notes = file.readlines()
 
-    found = False
+        found = False
 
-    for index, note in enumerate(notes, start=1):
-        if keyword in note.lower():
-            print(f"{index}. {note.strip()}")
-            found = True
+        for index, note in enumerate(notes, start=1):
+            if keyword in note.lower():
+                print(f"{index}. {note.strip()}")
+                found = True
 
-    if not found:
-        print("No matching note found.")
+        if not found:
+            print("No matching note found!")
+
+    except FileNotFoundError:
+        print("No notes file found!")
 
 
 def delete_note():
-    if not os.path.exists(FILE_NAME):
-        print("No notes found.")
-        return
-
-    with open(FILE_NAME, "r", encoding="utf-8") as file:
-        notes = file.readlines()
-
     view_notes()
 
     try:
+        with open(FILE_NAME, "r", encoding="utf-8") as file:
+            notes = file.readlines()
+
+        if not notes:
+            return
+
         number = int(input("Enter note number to delete: "))
 
-        if 1 <= number <= len(notes):
-            deleted = notes.pop(number - 1)
+        if number < 1 or number > len(notes):
+            print("Invalid note number!")
+            return
 
-            with open(FILE_NAME, "w", encoding="utf-8") as file:
-                file.writelines(notes)
+        deleted = notes.pop(number - 1)
 
-            print("Deleted:", deleted.strip())
-        else:
-            print("Invalid note number.")
+        with open(FILE_NAME, "w", encoding="utf-8") as file:
+            file.writelines(notes)
+
+        print("Deleted:", deleted.strip())
 
     except ValueError:
-        print("Please enter a valid number.")
+        print("Please enter a valid number!")
+
+    except FileNotFoundError:
+        print("No notes file found!")
 
 
 def main():
@@ -88,7 +97,7 @@ def main():
         print("4. Delete Note")
         print("5. Exit")
 
-        choice = input("Choose an option: ")
+        choice = input("Enter your choice: ")
 
         if choice == "1":
             add_note()
