@@ -6,6 +6,14 @@ class bankAccount:
         self.account_num=account_number
         self.balance=balance
 
+    # Display Account info
+
+    def display_info(self):
+        print("Account Holder Name: ",self.name)
+        print("Account Number: ",self.account_num)
+        print("Account Balance: ",self.balance)
+
+
     #diposit balance
     def deposit_balance(self,amount):
         if amount>0:
@@ -37,6 +45,8 @@ name=input("Enter Your name: ")
 account_number=int(input("Enter Your Account Number"))
 balance=int(input("Input Your Initial Balance"))
 
+bankAccount1 = bankAccount(name,account_number,balance)
+
 
 while True:
     print("-----Your Bank Account-----")
@@ -44,12 +54,13 @@ while True:
     print("2. Deposit Money")
     print("3. Withdraw Money")
     print("4. Check Balance")
+    print("5. Close Account")
 
 
     choice=input("Enter Your Choice: ")
 
     if choice=="1":
-        bankAccount1 = bankAccount(name,account_number,balance)
+        bankAccount1.display_info()
 
     elif choice == "2":
         amount = int(input("Enter Your Deposite Amount: "))
@@ -61,6 +72,9 @@ while True:
 
     elif choice=="4":
         bankAccount1.check_balance()
+
+    elif choice=="5":
+        break
 
     else:
         print("Wrontg Choice !")
