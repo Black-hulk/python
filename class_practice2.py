@@ -32,5 +32,37 @@ class bankAccount:
         print("Your Balance: ", self.balance)
 
 
-    while True:
-        pass
+#initialize data
+name=input("Enter Your name: ")
+account_number=int(input("Enter Your Account Number"))
+balance=int(input("Input Your Initial Balance"))
+
+
+while True:
+    print("-----Your Bank Account-----")
+    print("\n1. Account Info")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. Check Balance")
+
+
+    choice=input("Enter Your Choice: ")
+
+    if choice=="1":
+        bankAccount1 = bankAccount(name,account_number,balance)
+
+    elif choice == "2":
+        amount = int(input("Enter Your Deposite Amount: "))
+        bankAccount1.deposit_balance(amount)
+
+    elif choice=="3":
+        amount = int(input("Enter Your Withdraw Amount"))
+        bankAccount1.withdraw(amount)
+
+    elif choice=="4":
+        bankAccount1.check_balance()
+
+    else:
+        print("Wrontg Choice !")
+
+
