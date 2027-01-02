@@ -9,7 +9,7 @@ class bankAccount:
     # Display Account info
 
     def display_info(self):
-        print("Account Holder Name: ",self.name)
+        print("\nAccount Holder Name: ",self.name)
         print("Account Number: ",self.account_num)
         print("Account Balance: ",self.balance)
 
@@ -18,7 +18,7 @@ class bankAccount:
     def deposit_balance(self,amount):
         if amount>0:
             self.balance+=amount
-            print("Deposit Successfully...!")
+            print("\nDeposit Successfully...!")
             print("Deposit Amount: ",amount)
             print("Balance: ",self.balance)
 
@@ -28,7 +28,7 @@ class bankAccount:
             print("Invalid Withdraw amount!")
         elif self.balance>=money:
             self.balance-=money
-            print("Withdraw Successfully!")
+            print("\nWithdraw Successfully!")
             print("Withdraw Mony: ",money)
             print("Balance: ",self.balance)
 
@@ -37,19 +37,19 @@ class bankAccount:
 
     #check Balance
     def check_balance(self):
-        print("Your Balance: ", self.balance)
+        print("\nYour Balance: ", self.balance)
 
 
 #initialize data
 name=input("Enter Your name: ")
-account_number=int(input("Enter Your Account Number"))
-balance=int(input("Input Your Initial Balance"))
+account_number=int(input("Enter Your Account Number: "))
+balance=int(input("Input Your Initial Balance: "))
 
 bankAccount1 = bankAccount(name,account_number,balance)
 
 
 while True:
-    print("-----Your Bank Account-----")
+    print("\n-----Your Bank Account-----")
     print("\n1. Account Info")
     print("2. Deposit Money")
     print("3. Withdraw Money")
@@ -67,7 +67,7 @@ while True:
         bankAccount1.deposit_balance(amount)
 
     elif choice=="3":
-        amount = int(input("Enter Your Withdraw Amount"))
+        amount = int(input("Enter Your Withdraw Amount: "))
         bankAccount1.withdraw(amount)
 
     elif choice=="4":
@@ -77,6 +77,6 @@ while True:
         break
 
     else:
-        print("Wrontg Choice !")
+        print("\nWrontg Choice !")
 
 
