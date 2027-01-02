@@ -5,19 +5,26 @@ class student:
         self.sroll=roll
         self.smarks=marks
 
-student1=student("Rajib", 25, 101, 85)
-student2=student("rony", 26, 102, 85)
+    def display_info(self):
+        print("Name: ", self.sname)
+        print("Age: ", self.sage)
+        print("Roll: ", self.sroll)
+        print("Marks: ", self.smarks)
+
+    def check_pass(self):
+        if int(self.smarks)>=40:
+            print("Result: Pass")
+        else:
+            print("Result: Fail")
 
 
-print("student1")
-print("Name: ", student1.sname)
-print("Age: ", student1.sage)
-print("Roll: ", student1.sroll)
-print("Marks: ", student1.smarks)
 
+name=input("Enter Your name: ")
+age=input("Enter Your Age: ")
+roll=input("Enter Your Roll: ")
+marks=input("Enter Your Marks: ")
 
-print("student2")
-print("Name: ", student2.sname)
-print("Age: ", student2.sage)
-print("Roll: ", student2.sroll)
-print("Marks: ", student2.smarks)
+student1=student(name,age,roll,marks)
+
+student1.display_info()
+student1.check_pass()
